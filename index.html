@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neo Rose Cadungog | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Montserrat', sans-serif;
+      background:#fff;
+      color:#2b2b2b;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      top:-200px;
+      right:-100px;
+      width:500px;
+      height:500px;
+      background:#ffd6e7;
+      border-radius:50%;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      bottom:-200px;
+      left:-100px;
+      width:450px;
+      height:450px;
+      background:#ffe9f2;
+      border-radius:50%;
+      z-index:-1;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:25px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      border-bottom:1px solid #f5d6e2;
+    }
+
+    .logo{
+      font-size:1.5rem;
+      font-weight:800;
+      color:#ff4f93;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+      flex-wrap:wrap;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#444;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ff4f93;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:100px 10%;
+    }
+
+    .hero-content{
+      max-width:900px;
+      text-align:center;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 22px;
+      background:#ffe1ec;
+      color:#ff4f93;
+      border-radius:50px;
+      font-size:0.9rem;
+      font-weight:700;
+      margin-bottom:30px;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+      color:#222;
+    }
+
+    .hero h1 span{
+      color:#ff4f93;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      color:#666;
+      line-height:1.9;
+      margin-bottom:40px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 38px;
+      background:#ff4f93;
+      color:white;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(255,79,147,0.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:#e63f81;
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:90px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.8rem;
+      color:#ff4f93;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    /* CARDS */
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      border:1px solid #ffe1ec;
+      transition:0.3s ease;
+      box-shadow:0 10px 25px rgba(0,0,0,0.04);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:#ff4f93;
+    }
+
+    .card h3{
+      color:#ff4f93;
+      margin-bottom:15px;
+      font-size:1.2rem;
+    }
+
+    .card p,
+    .card li{
+      color:#555;
+      line-height:1.8;
+    }
+
+    ul{
+      padding-left:20px;
+    }
+
+    /* ABOUT BOX */
+
+    .about-box{
+      background:white;
+      border-radius:30px;
+      padding:60px;
+      text-align:center;
+      border:1px solid #ffe1ec;
+      box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .about-box p{
+      font-size:1.1rem;
+      color:#555;
+      line-height:2;
+    }
+
+    /* FAVORITE */
+
+    .favorite{
+      text-align:center;
+      font-size:2rem;
+      font-weight:800;
+      color:#ff4f93;
+      background:white;
+      padding:50px;
+      border-radius:30px;
+      border:1px solid #ffe1ec;
+    }
+
+    /* QUOTE */
+
+    .quote{
+      background:linear-gradient(135deg,#ff4f93,#ff8db8);
+      color:white;
+      text-align:center;
+      padding:70px 40px;
+      border-radius:35px;
+      font-size:1.5rem;
+      font-weight:600;
+      line-height:1.8;
+      box-shadow:0 15px 35px rgba(255,79,147,0.25);
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:30px;
+      text-align:center;
+      background:#fff0f6;
+      color:#666;
+      margin-top:80px;
+      font-weight:600;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:3rem;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      nav ul{
+        justify-content:center;
+      }
+
+      .about-box{
+        padding:40px 25px;
+      }
+
+      .quote{
+        font-size:1.2rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="logo">NEO 💗</div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#info">Info</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#traits">Traits</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="tag">
+        Nursing Student • Content Creator • Dreamer
+      </div>
+
+      <h1>
+        Hi, I'm <span>Neo Rose Cadungog</span>
+      </h1>
+
+      <p>
+        A passionate nursing student and aspiring registered nurse who believes
+        in compassionate care, creativity, and balancing academics with
+        self-expression through content creation and lifestyle interests.
+      </p>
+
+      <a href="#about" class="btn">Explore My Portfolio</a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About Me</h2>
+      <p>Get to know me better 💗</p>
+    </div>
+
+    <div class="about-box">
+
+      <p>
+        Hi! I’m <strong>Neo Rose Cadungog</strong>, but most people call me
+        <strong>Neo</strong>. I am a 20-year-old nursing student and aspiring
+        registered nurse who has always dreamed of helping people through
+        compassionate healthcare and patient care.
+      </p>
+
+      <br><br>
+
+      <p>
+        Aside from academics, I’m also a TikTok content creator who enjoys
+        sharing fun, relatable, and lifestyle content online. I love expressing
+        myself through creativity, fashion, makeup, and positivity.
+      </p>
+
+      <br><br>
+
+      <p>
+        This website is a space where I can share my journey, interests,
+        personality, and dreams while inspiring others to pursue what they love.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- PERSONAL INFO -->
+
+  <section id="info">
+
+    <div class="section-title">
+      <h2>Personal Information</h2>
+      <p>Quick facts about me</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Full Name</h3>
+        <p>Neo Rose Cadungog</p>
+      </div>
+
+      <div class="card">
+        <h3>Nickname</h3>
+        <p>Neo</p>
+      </div>
+
+      <div class="card">
+        <h3>Age</h3>
+        <p>20 Years Old</p>
+      </div>
+
+      <div class="card">
+        <h3>Course</h3>
+        <p>Nursing</p>
+      </div>
+
+      <div class="card">
+        <h3>Dream Career</h3>
+        <p>Registered Nurse</p>
+      </div>
+
+      <div class="card">
+        <h3>Platform</h3>
+        <p>TikTok Content Creator</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HOBBIES -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Hobbies</h2>
+      <p>Things I enjoy doing</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>🎤 Singing</h3>
+      </div>
+
+      <div class="card">
+        <h3>💄 Makeup</h3>
+      </div>
+
+      <div class="card">
+        <h3>👗 Fashion</h3>
+      </div>
+
+      <div class="card">
+        <h3>🏋️ Gym</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAVORITES -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Favorites</h2>
+    </div>
+
+    <div class="favorite">
+      Anything Pink 💗
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <div class="section-title">
+      <h2>Skills</h2>
+      <p>My strengths and abilities</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <ul>
+          <li>Communication Skills</li>
+          <li>Creativity & Content Creation</li>
+          <li>Time Management</li>
+          <li>Basic Healthcare Skills</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <ul>
+          <li>Social Media Management</li>
+          <li>Fashion & Makeup Styling</li>
+          <li>Teamwork & Collaboration</li>
+          <li>Adaptability</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TRAITS -->
+
+  <section id="traits">
+
+    <div class="section-title">
+      <h2>Traits</h2>
+      <p>My personality and values</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card"><h3>💗 Compassionate</h3></div>
+      <div class="card"><h3>💪 Hardworking</h3></div>
+      <div class="card"><h3>😊 Friendly</h3></div>
+      <div class="card"><h3>🎨 Creative</h3></div>
+      <div class="card"><h3>✔ Responsible</h3></div>
+      <div class="card"><h3>🎯 Goal-driven</h3></div>
+      <div class="card"><h3>🌸 Adaptable</h3></div>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+
+    <div class="section-title">
+      <h2>Educational Background</h2>
+      <p>My academic journey</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>📚 Nursing Student</h3>
+        <p>
+          Passionate about healthcare, patient care, and helping people.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🏅 Honor Student</h3>
+        <p>
+          Consistent academic achiever dedicated to excellence.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🌟 Active Student</h3>
+        <p>
+          Participates in academics and extracurricular activities.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FUN FACT -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Fun Fact</h2>
+    </div>
+
+    <div class="quote">
+      “Becoming a nurse has always been one of my biggest dreams ever since I was young.” 💗
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Neo Rose Cadungog • Personal Portfolio Website
+  </footer>
+
+</body>
+</html>
